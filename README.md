@@ -10,7 +10,7 @@ Trino's password authentication requires HTTPS. This lab is a small, working exa
 
 `docker-compose.yml` starts one Trino node, which acts as coordinator and also runs queries. It uses the official `trinodb/trino` image pinned to version 448.
 
-- Trino serves HTTPS on port 8443. Every request to that port must send HTTP Basic authentication, which Trino checks against the password file.
+- Trino serves HTTPS on port 8443, published on `127.0.0.1` only. Every request to that port must send HTTP Basic authentication, which Trino checks against the password file.
 - The plain HTTP listener on port 8080 is not published. The container's healthcheck uses it.
 - The `tpcds` catalog provides generated tables for test queries.
 
@@ -86,7 +86,7 @@ docker compose up
 
 ### 7. Connect
 
-Trino uses the self-signed certificate, so clients must skip certificate verification. A browser shows a warning for the same reason.
+Trino uses the self-signed certificate, so clients must skip certificate verification. A browser shows a warning for the same reason. Port 8443 is bound to `127.0.0.1`, so these commands work only from the machine running Docker.
 
 - **Trino CLI:** run `trino https://localhost:8443 --user admin --password --insecure`, then enter the password.
 - **DBeaver:** use the JDBC URL `jdbc:trino://localhost:8443?SSL=true&SSLVerification=NONE`, with the user `admin` and the password.
@@ -119,11 +119,11 @@ TRINO_PASSWORD=<admin password> uv run pytest --run-integration
 - **Self-signed certificate.** It is for local use only. Use a certificate from a trusted certificate authority for anything else.
 - **Password file.** Trino reads one file of bcrypt hashes. Adding or removing users means editing that file.
 - **Pinned image.** `trinodb/trino:448` is an exact release, not `latest`. Newer releases exist. Before upgrading, run the stack and the integration tests on the new version and check that the configuration keys still apply.
-- **Exposed port.** Port 8443 is published on all host interfaces. On a shared network, change the mapping to `127.0.0.1:8443:8443`.
+- **Local only.** Port 8443 is published on `127.0.0.1`, so only the machine running Docker can reach Trino. The password you set is a demo credential for this lab. Do not change the mapping to a public or shared interface.
 - **Memory.** The JVM heap is set to 4 GB in `trino/config/jvm.config`. Lower it on a machine with less memory.
 - **Single node.** The node is both coordinator and worker. This is not a cluster setup.
 - **Static tests check configuration only.** They do not show that the stack starts. Use the integration tests for that.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).

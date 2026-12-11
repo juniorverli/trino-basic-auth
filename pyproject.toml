@@ -2,6 +2,8 @@
 name = "trino-basic-auth-lab"
 version = "0.1.0"
 description = "Static configuration checks for the Trino basic authentication lab"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = []
 
