@@ -14,6 +14,8 @@ Trino's password authentication requires HTTPS. This lab is a small, working exa
 - The plain HTTP listener on port 8080 is not published. The container's healthcheck uses it.
 - The `tpcds` catalog provides generated tables for test queries.
 
+## Architecture
+
 ```mermaid
 flowchart LR
     client["Client: Trino CLI, DBeaver or browser"] -->|"HTTPS :8443 with Basic auth"| trino["Trino container"]
