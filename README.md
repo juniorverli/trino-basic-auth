@@ -95,3 +95,21 @@ Enter the username `admin` and the chosen password.
 #### 5.4 Web UI - Query history
 
 Additionally, if accessing via a web browser at `https://localhost:8443`, using the username `admin` and the chosen password will grant access to the query history.
+
+
+## Tests
+
+The static tests check the Docker Compose file, the Trino configuration, `sample.env` and the git ignore rules. They read files only: they do not start Docker or contact a server. The project is managed with [uv](https://docs.astral.sh/uv/) and needs Python 3.10 or newer.
+
+```
+uv sync --locked
+uv run pytest
+```
+
+The integration tests talk to a running stack and are skipped by default. After `docker compose up`, run them with:
+
+```
+TRINO_PASSWORD=<password> uv run pytest --run-integration
+```
+
+`TRINO_USER` defaults to `admin` and `TRINO_URL` to `https://localhost:8443`. The stack uses a self-signed certificate, so the tests do not verify it.
