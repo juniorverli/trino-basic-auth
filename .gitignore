@@ -1,2 +1,3 @@
 .env
 *keystore.jks
+trino/extra-config/password.db
