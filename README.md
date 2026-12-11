@@ -9,6 +9,7 @@ This repository provides an example of setting up basic authentication (username
 - Docker Compose
 - OpenSSL
 - Keytool (included in the JDK)
+- htpasswd (part of `apache2-utils` on Debian/Ubuntu and `httpd-tools` on Fedora/RHEL)
 
 
 ## Setup
@@ -30,7 +31,7 @@ mv sample.env .env
 To set the `TRINO_SHARED_SECRET` variable in the `.env` file, run the following command and copy the output to the variable:
 
 ```
-openssl rand 512 | base64
+openssl rand -base64 512 | tr -d '\n'
 ```
 
 #### 2.2 TRINO_HTTPS_KEYSTORE_KEY
@@ -81,7 +82,7 @@ docker compose up
 For [Trino CLI](https://trino.io/docs/current/client/cli.html), use the following command:
 
 ```
-trino https://localhost:8443?SSL=true&SSLVerification=NONE --user admin --password
+trino https://localhost:8443 --user admin --password --insecure
 ```
 
 After executing this command, use the chosen password when prompted.
