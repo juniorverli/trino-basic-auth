@@ -1,6 +1,17 @@
+# Local secrets and generated files. Never commit these.
 .env
+trino/extra-config/*
+!trino/extra-config/.gitkeep
 *keystore.jks
-trino/extra-config/password.db
+*.p12
+*.pem
+*.key
+
+# Generated logs
+*.log
+
+# Python and tooling
 .venv/
 __pycache__/
 .pytest_cache/
+.ruff_cache/

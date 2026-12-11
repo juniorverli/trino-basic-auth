@@ -1,12 +1,14 @@
-version: '3.8'
+name: trino-basic-auth-lab
 
 services:
   trino:
+    # Exact Trino release. Upgrade only after the stack and the integration tests have been run on the new version.
     image: trinodb/trino:448
-    container_name: trino
+    container_name: trino-basic-auth-lab-trino
     hostname: trino
     ports:
-      - "8443:8443"
+      # Bound to loopback: the lab uses a local demo password and is not meant for other machines.
+      - "127.0.0.1:8443:8443"
     networks:
       - trino-network
     volumes:

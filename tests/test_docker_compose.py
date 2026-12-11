@@ -7,23 +7,36 @@ from pathlib import PurePosixPath
 
 from support import CONFIG_DIR, CONTAINER_CONFIG_DIR, CONTAINER_EXTRA_DIR, EXTRA_CONFIG_DIR
 
-PORT_MAPPING = re.compile(r"(\d+):(\d+)")
+PORT_MAPPING = re.compile(r"(?:[\d.]+:)?(\d+):(\d+)")
 ENV_REFERENCE = re.compile(r"\$\{ENV:([A-Za-z_][A-Za-z0-9_]*)\}")
 
 
 def published_ports(service: dict) -> dict[int, int]:
-    """Map each published host port to its container port (short ``HOST:CONTAINER`` form only)."""
+    """Map each published host port to its container port. Only the short form is supported."""
     mappings: dict[int, int] = {}
     for entry in service.get("ports", []):
         match = PORT_MAPPING.fullmatch(str(entry))
         if match is None:
-            raise ValueError(f"unsupported ports entry, expected HOST:CONTAINER: {entry!r}")
+            raise ValueError(f"unsupported ports entry, expected [IP:]HOST:CONTAINER: {entry!r}")
         mappings[int(match.group(1))] = int(match.group(2))
     return mappings
 
 
+def test_published_ports_are_bound_to_loopback_only(trino_service: dict) -> None:
+    for entry in trino_service.get("ports", []):
+        assert str(entry).startswith("127.0.0.1:"), (
+            f"port {entry!r} is published on all host interfaces; bind it to 127.0.0.1"
+        )
+
+
 def test_compose_file_defines_trino_service(compose: dict) -> None:
     assert "trino" in compose["services"]
+
+
+def test_trino_image_is_pinned_to_an_exact_release(trino_service: dict) -> None:
+    assert re.fullmatch(r"trinodb/trino:\d+", str(trino_service["image"])), (
+        "the image must name an exact Trino release, not a floating tag such as latest"
+    )
 
 
 def test_readme_https_url_uses_a_published_port(readme: str, trino_service: dict) -> None:
