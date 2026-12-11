@@ -8,6 +8,10 @@ from __future__ import annotations
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+# The repository name. It must match the project name in pyproject.toml, the compose
+# project name and the README title.
+PROJECT_NAME = "trino-basic-auth-lab"
 CONFIG_DIR = REPO_ROOT / "trino" / "config"
 EXTRA_CONFIG_DIR = REPO_ROOT / "trino" / "extra-config"
 

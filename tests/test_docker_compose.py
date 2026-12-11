@@ -26,6 +26,12 @@ def test_compose_file_defines_trino_service(compose: dict) -> None:
     assert "trino" in compose["services"]
 
 
+def test_trino_image_is_pinned_to_an_exact_release(trino_service: dict) -> None:
+    assert re.fullmatch(r"trinodb/trino:\d+", str(trino_service["image"])), (
+        "the image must name an exact Trino release, not a floating tag such as latest"
+    )
+
+
 def test_readme_https_url_uses_a_published_port(readme: str, trino_service: dict) -> None:
     match = re.search(r"https://localhost:(\d+)", readme)
     assert match, "README does not show an https://localhost:<port> URL"
