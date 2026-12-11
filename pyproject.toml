@@ -1,0 +1,23 @@
+[project]
+name = "trino-basic-auth-tests"
+version = "0.1.0"
+description = "Static configuration checks for the Trino basic authentication setup"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+# This project is a test suite, not an installable package.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -ra"
+markers = [
+    "integration: needs a running Trino; skipped unless --run-integration is given",
+]
